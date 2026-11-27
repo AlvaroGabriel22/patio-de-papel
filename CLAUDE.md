@@ -1,0 +1,36 @@
+# Projeto: Kit Natal 20 Dias — página de vendas + painel
+
+## Contexto
+Infoproduto low ticket (PDF, 21 páginas, crianças de 3 a 6 anos) vendido via tráfego Meta.
+Checkout = Kiwify (link externo). Nós fazemos: página de vendas, painel admin, captura de leads,
+webhooks, Pixel + Conversions API. Idioma: pt-BR. Prazo: produção até 01/12.
+
+## Stack (não mudar sem perguntar)
+- Hospedagem: Hostinger Premium (Apache + PHP 8.x + MySQL, SEM Node em produção)
+- Frontend: React 18 + Vite + TypeScript + Tailwind; build estático
+- API: PHP 8 puro (PDO, sem framework), router único em api/public/index.php
+- Banco: MySQL (migrations SQL versionadas)
+- Deploy: GitHub Actions → SSH/rsync para a Hostinger
+
+## Regras
+1. Mobile-first. LCP < 2s em 4G; JS da página de vendas < 120 KB gzip; imagens WebP com width/height.
+2. Nenhum segredo no repositório: tudo em .env fora do public_html (exemplo em .env.example).
+3. Toda entrada validada no servidor; SQL só com prepared statements; saída escapada.
+4. Webhooks: validar token/assinatura, gravar o evento cru, processar de forma idempotente (chave = order_id + evento).
+5. Uploads: lista de MIME permitidos (image/webp, image/png, image/jpeg, application/pdf), limite 20 MB,
+   nome aleatório, gravar fora da raiz pública e servir por endpoint.
+6. LGPD: telefone só com checkbox de consentimento explícito, gravar consent_at e texto aceito.
+7. Não inventar depoimentos, números de vendas ou avaliações. Se não houver, a seção fica oculta.
+8. Código com testes para: router, auth, webhooks, validação de telefone (E.164 BR).
+9. Ao fim de cada sprint: rodar os testes, atualizar CHANGELOG.md, listar o que falta e PARAR para revisão.
+10. Em dúvida de produto ou copy: perguntar, não supor.
+
+## Comandos
+- npm run dev:sales | dev:admin | build
+- php -S localhost:8080 -t api/public
+- composer test (PHPUnit)
+
+## Ambiente local (esta máquina não tem PHP/MySQL instalados)
+- `docker compose up -d` sobe MySQL (porta 3307) e a API (http://localhost:8080)
+- `npm run api:migrate` aplica migrations + seed; `npm run api:test` roda o PHPUnit no container
+- O Vite (dev e preview) faz proxy de /api para http://localhost:8080

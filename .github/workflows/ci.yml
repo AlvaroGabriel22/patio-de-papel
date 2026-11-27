@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - name: Orçamento de JS da página de vendas (< 120 KB gzip)
+        run: |
+          size=$(cat apps/sales/dist/assets/index-*.js | gzip -9 | wc -c)
+          echo "JS gzip: $size bytes"
+          test "$size" -lt 122880
+
+  api:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_DATABASE: kit_natal
+          MYSQL_USER: kit
+          MYSQL_PASSWORD: kit_ci
+          MYSQL_ROOT_PASSWORD: root_ci
+        ports: ["3306:3306"]
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1"
+          --health-interval=5s --health-retries=20
+    env:
+      DB_HOST: 127.0.0.1
+      DB_PORT: "3306"
+      DB_NAME: kit_natal
+      DB_USER: kit
+      DB_PASS: kit_ci
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: pdo_mysql
+          tools: composer:v2
+      - run: composer install --no-interaction --no-progress
+      - run: composer lint
+      - run: composer test
+      - name: Migrations + seed + smoke test do endpoint
+        run: |
+          php api/bin/migrate.php --seed
+          php -S 127.0.0.1:8080 -t api/public api/public/index.php > /tmp/php.log 2>&1 &
+          sleep 1
+          curl -fsS http://127.0.0.1:8080/api/public/offer | php -r '$o = json_decode(stream_get_contents(STDIN), true); exit(count($o["days"]) === 20 ? 0 : 1);'

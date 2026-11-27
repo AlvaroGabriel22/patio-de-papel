@@ -1,0 +1,28 @@
+{
+  "name": "kit-natal",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/sales",
+    "apps/admin"
+  ],
+  "scripts": {
+    "dev:sales": "npm run dev -w apps/sales",
+    "dev:admin": "npm run dev -w apps/admin",
+    "build": "npm run build -w apps/sales && npm run build -w apps/admin",
+    "lint": "eslint apps --max-warnings 0 && npm run typecheck --workspaces",
+    "test": "npm run test --workspaces --if-present",
+    "api:up": "docker compose up -d",
+    "api:migrate": "docker compose exec -T api php api/bin/migrate.php --seed",
+    "api:test": "docker compose exec -T api composer test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "eslint": "^9.39.5",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "globals": "^17.14.0",
+    "typescript-eslint": "^8.74.0"
+  }
+}

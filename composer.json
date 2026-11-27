@@ -1,0 +1,25 @@
+{
+    "name": "kit-natal/api",
+    "description": "API PHP 8 do Kit Natal 20 Dias",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "php": ">=8.2",
+        "ext-pdo": "*",
+        "ext-json": "*"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.4"
+    },
+    "autoload": {
+        "psr-4": { "KitNatal\\": "api/src/" }
+    },
+    "autoload-dev": {
+        "psr-4": { "KitNatal\\Tests\\": "api/tests/" }
+    },
+    "scripts": {
+        "test": "phpunit --colors=always",
+        "lint": "find api -name '*.php' -not -path '*/vendor/*' -print0 | xargs -0 -n1 php -l"
+    },
+    "config": { "sort-packages": true }
+}

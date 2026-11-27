@@ -1,0 +1,33 @@
+# Somente desenvolvimento local. Produção = Hostinger Premium.
+name: kit-natal
+services:
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: kit_natal
+      MYSQL_USER: kit
+      MYSQL_PASSWORD: kit_local_only
+      MYSQL_ROOT_PASSWORD: kit_root_local_only
+    ports: ["127.0.0.1:3307:3306"]
+    volumes: [kit_natal_db:/var/lib/mysql]
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-ukit", "-pkit_local_only"]
+      interval: 3s
+      retries: 30
+
+  api:
+    build: { context: ., dockerfile: docker/php.Dockerfile }
+    command: php -S 0.0.0.0:8080 -t api/public api/public/index.php
+    working_dir: /app
+    user: "${UID:-1000}:${GID:-1000}"
+    environment:
+      DB_HOST: db
+      DB_PORT: "3306"
+      COMPOSER_HOME: /tmp/composer
+    volumes: [".:/app"]
+    ports: ["127.0.0.1:8080:8080"]
+    depends_on:
+      db: { condition: service_healthy }
+
+volumes:
+  kit_natal_db:

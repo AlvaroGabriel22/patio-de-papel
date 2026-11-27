@@ -1,0 +1,318 @@
+{
+    "slug": "kit-natal-20-dias",
+    "title": "Kit Natal 20 Dias",
+    "price_cents": 1990,
+    "compare_cents": 4700,
+    "checkout_url": "https://pay.kiwify.com.br/SEU-LINK-AQUI",
+    "countdown_until": "2026-12-25T02:59:59Z",
+    "blocks": [
+        {
+            "type": "hero",
+            "data": {
+                "cta": "Quero o kit de Natal",
+                "sub": "Imprima, entregue o giz de cera e veja seu filho contar, pintar, recortar e criar at\u00e9 a noite de Natal. Longe das telas.",
+                "image": null,
+                "trust": [
+                    "PDF para imprimir em casa",
+                    "Acesso imediato no e-mail",
+                    "Pagamento seguro pela Kiwify"
+                ],
+                "eyebrow": "Para crian\u00e7as de 3 a 6 anos",
+                "headline": "20 dias de Natal com uma atividade nova por dia",
+                "highlight": "uma atividade nova por dia"
+            }
+        },
+        {
+            "type": "calendar",
+            "data": {
+                "sub": "Toque em um dia para ver a atividade e o que a crian\u00e7a aprende com ela.",
+                "title": "Abra as portinhas do calend\u00e1rio"
+            }
+        },
+        {
+            "type": "skills",
+            "data": {
+                "items": [
+                    {
+                        "icon": "hand",
+                        "text": "Pintar, tra\u00e7ar, recortar e colar preparam a m\u00e3o para a escrita.",
+                        "title": "Coordena\u00e7\u00e3o motora fina"
+                    },
+                    {
+                        "icon": "numbers",
+                        "text": "Contar presentes, enfeites e estrelas de 1 a 10.",
+                        "title": "N\u00fameros e contagem"
+                    },
+                    {
+                        "icon": "letters",
+                        "text": "Tra\u00e7ados guiados e as primeiras letras do Natal.",
+                        "title": "Letras e pr\u00e9-escrita"
+                    },
+                    {
+                        "icon": "puzzle",
+                        "text": "Labirintos, sombras, diferen\u00e7as e sequ\u00eancias.",
+                        "title": "Racioc\u00ednio e aten\u00e7\u00e3o"
+                    },
+                    {
+                        "icon": "heart",
+                        "text": "Nomear sentimentos e fazer cart\u00f5es para quem ama.",
+                        "title": "Emo\u00e7\u00f5es e afeto"
+                    },
+                    {
+                        "icon": "palette",
+                        "text": "Desenho livre, cores e imagina\u00e7\u00e3o sem certo ou errado.",
+                        "title": "Criatividade"
+                    }
+                ],
+                "title": "O que seu filho desenvolve brincando"
+            }
+        },
+        {
+            "type": "how",
+            "data": {
+                "steps": [
+                    {
+                        "text": "O PDF chega no seu e-mail logo depois do pagamento.",
+                        "title": "Compre e receba"
+                    },
+                    {
+                        "text": "Uma folha por dia, em qualquer impressora, colorida ou preto e branco.",
+                        "title": "Imprima o dia"
+                    },
+                    {
+                        "text": "Uns 15 minutos de mesa por dia e um momento s\u00f3 de voc\u00eas.",
+                        "title": "Brinque junto"
+                    }
+                ],
+                "title": "Como funciona"
+            }
+        },
+        {
+            "type": "gallery",
+            "data": {
+                "title": "Veja algumas p\u00e1ginas",
+                "images": []
+            }
+        },
+        {
+            "type": "bonus",
+            "data": {
+                "items": [
+                    {
+                        "text": "Modelo para a crian\u00e7a desenhar ou ditar o pedido.",
+                        "title": "Cartinha para o Papai Noel"
+                    },
+                    {
+                        "text": "Para marcar cada dia conclu\u00eddo com um adesivo ou desenho.",
+                        "title": "Calend\u00e1rio para pendurar"
+                    }
+                ],
+                "title": "B\u00f4nus de Natal"
+            }
+        },
+        {
+            "type": "testimonials",
+            "data": {
+                "items": [],
+                "title": "Quem j\u00e1 usou"
+            }
+        },
+        {
+            "type": "pricing",
+            "data": {
+                "cta": "Garantir meu kit agora",
+                "note": "Pagamento \u00fanico. Sem mensalidade.",
+                "title": "Oferta de Natal",
+                "includes": [
+                    "20 atividades de Natal em PDF",
+                    "Uma atividade por dia, do dia 1 ao 20",
+                    "B\u00f4nus de Natal",
+                    "Imprima quantas vezes quiser em casa"
+                ],
+                "countdown_label": "A oferta de Natal termina em"
+            }
+        },
+        {
+            "type": "guarantee",
+            "data": {
+                "text": "Se o kit n\u00e3o for o que voc\u00ea esperava, pe\u00e7a o reembolso em at\u00e9 7 dias pela Kiwify e voc\u00ea recebe 100% do valor de volta. Sem perguntas.",
+                "title": "Garantia de 7 dias"
+            }
+        },
+        {
+            "type": "faq",
+            "data": {
+                "items": [
+                    {
+                        "a": "N\u00e3o. O kit \u00e9 um arquivo PDF que voc\u00ea recebe por e-mail e imprime em casa ou em uma gr\u00e1fica.",
+                        "q": "Recebo um produto f\u00edsico?"
+                    },
+                    {
+                        "a": "Para crian\u00e7as de 3 a 6 anos. As atividades t\u00eam n\u00edveis simples e podem ser feitas com ajuda de um adulto.",
+                        "q": "Para qual idade \u00e9?"
+                    },
+                    {
+                        "a": "N\u00e3o. As atividades foram feitas para ficar bonitas tamb\u00e9m em preto e branco, e a crian\u00e7a pinta.",
+                        "q": "Preciso de impressora colorida?"
+                    },
+                    {
+                        "a": "Papel A4, giz de cera ou l\u00e1pis de cor, tesoura sem ponta e cola. Nada al\u00e9m do que costuma ter em casa.",
+                        "q": "Que materiais preciso?"
+                    },
+                    {
+                        "a": "Logo ap\u00f3s a confirma\u00e7\u00e3o do pagamento, a Kiwify envia o link de download para o seu e-mail. No Pix, a confirma\u00e7\u00e3o costuma ser imediata.",
+                        "q": "Como recebo o acesso?"
+                    },
+                    {
+                        "a": "Voc\u00ea tem 7 dias de garantia. \u00c9 s\u00f3 pedir o reembolso pela Kiwify.",
+                        "q": "E se eu n\u00e3o gostar?"
+                    }
+                ],
+                "title": "Perguntas frequentes"
+            }
+        }
+    ],
+    "days": [
+        {
+            "day": 1,
+            "title": "Pinte a estrela de Natal",
+            "skill": "Cores",
+            "learns": "Reconhece as cores prim\u00e1rias e treina pintar dentro do contorno.",
+            "image": null
+        },
+        {
+            "day": 2,
+            "title": "Ligue os pontos da \u00e1rvore",
+            "skill": "Contagem",
+            "learns": "Segue a sequ\u00eancia de 1 a 10 e descobre o desenho escondido.",
+            "image": null
+        },
+        {
+            "day": 3,
+            "title": "Labirinto do Papai Noel",
+            "skill": "Racioc\u00ednio",
+            "learns": "Planeja o caminho com o dedo antes de tra\u00e7ar com o l\u00e1pis.",
+            "image": null
+        },
+        {
+            "day": 4,
+            "title": "Recorte os enfeites",
+            "skill": "Motora fina",
+            "learns": "Usa a tesoura sem ponta em linhas retas e curvas.",
+            "image": null
+        },
+        {
+            "day": 5,
+            "title": "Encontre as diferen\u00e7as",
+            "skill": "Aten\u00e7\u00e3o",
+            "learns": "Compara duas cenas e treina a observa\u00e7\u00e3o de detalhes.",
+            "image": null
+        },
+        {
+            "day": 6,
+            "title": "Conte os presentes",
+            "skill": "N\u00fameros",
+            "learns": "Associa a quantidade de presentes ao n\u00famero certo.",
+            "image": null
+        },
+        {
+            "day": 7,
+            "title": "Trace a letra N de Natal",
+            "skill": "Pr\u00e9-escrita",
+            "learns": "Faz tra\u00e7ados guiados e conhece a primeira letra de Natal.",
+            "image": null
+        },
+        {
+            "day": 8,
+            "title": "As renas das emo\u00e7\u00f5es",
+            "skill": "Emo\u00e7\u00f5es",
+            "learns": "D\u00e1 nome ao que sente: alegria, tristeza, raiva e surpresa.",
+            "image": null
+        },
+        {
+            "day": 9,
+            "title": "Cada um com sua sombra",
+            "skill": "Percep\u00e7\u00e3o visual",
+            "learns": "Liga cada objeto de Natal \u00e0 sombra correspondente.",
+            "image": null
+        },
+        {
+            "day": 10,
+            "title": "Monte o boneco de neve",
+            "skill": "Formas",
+            "learns": "Reconhece o c\u00edrculo e monta o boneco do menor ao maior.",
+            "image": null
+        },
+        {
+            "day": 11,
+            "title": "Complete a sequ\u00eancia",
+            "skill": "L\u00f3gica",
+            "learns": "Descobre o padr\u00e3o dos enfeites e continua a sequ\u00eancia.",
+            "image": null
+        },
+        {
+            "day": 12,
+            "title": "Cart\u00e3o para quem eu amo",
+            "skill": "Afeto",
+            "learns": "Cria um cart\u00e3o e pensa em como fazer algu\u00e9m feliz.",
+            "image": null
+        },
+        {
+            "day": 13,
+            "title": "Grande, m\u00e9dio e pequeno",
+            "skill": "Compara\u00e7\u00e3o",
+            "learns": "Ordena sinos e \u00e1rvores por tamanho.",
+            "image": null
+        },
+        {
+            "day": 14,
+            "title": "Biscoitos de formas",
+            "skill": "Geometria",
+            "learns": "Identifica quadrado, tri\u00e2ngulo, c\u00edrculo e estrela.",
+            "image": null
+        },
+        {
+            "day": 15,
+            "title": "Ca\u00e7a \u00e0s cores da guirlanda",
+            "skill": "Classifica\u00e7\u00e3o",
+            "learns": "Separa os enfeites por cor e conta quantos tem de cada.",
+            "image": null
+        },
+        {
+            "day": 16,
+            "title": "Desenhe o que eu disser",
+            "skill": "Escuta",
+            "learns": "Ouve instru\u00e7\u00f5es simples e desenha passo a passo.",
+            "image": null
+        },
+        {
+            "day": 17,
+            "title": "Dobradura de meia de Natal",
+            "skill": "Motora fina",
+            "learns": "Dobra, cola e segue a ordem das etapas.",
+            "image": null
+        },
+        {
+            "day": 18,
+            "title": "Ache o par das luvas",
+            "skill": "Mem\u00f3ria",
+            "learns": "Encontra os pares iguais e treina a mem\u00f3ria visual.",
+            "image": null
+        },
+        {
+            "day": 19,
+            "title": "Minha cartinha de Natal",
+            "skill": "Imagina\u00e7\u00e3o",
+            "learns": "Desenha ou dita o pedido e conta a sua hist\u00f3ria.",
+            "image": null
+        },
+        {
+            "day": 20,
+            "title": "Diploma de ajudante do Noel",
+            "skill": "Autoestima",
+            "learns": "Celebra tudo o que fez nos 20 dias e ganha o diploma.",
+            "image": null
+        }
+    ],
+    "updated_at": "2026-11-27T22:58:14Z"
+}

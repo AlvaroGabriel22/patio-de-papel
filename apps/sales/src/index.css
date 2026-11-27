@@ -1,0 +1,109 @@
+@import 'tailwindcss';
+
+/* Fontes servidas de /fonts (sem hash) para permitir <link rel=preload> no index.html. Só o subset latino. */
+@font-face {
+  font-family: 'Caveat Brush';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/caveat-brush-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Nunito Variable';
+  font-style: normal;
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url('/fonts/nunito-latin-var.woff2') format('woff2-variations');
+}
+
+@theme {
+  --font-hand: 'Caveat Brush', 'Comic Sans MS', cursive;
+  --font-sans: 'Nunito Variable', ui-rounded, system-ui, sans-serif;
+
+  --color-paper: #fbf4e6;
+  --color-paper-2: #f4e8d2;
+  --color-kraft: #d8b787;
+  --color-kraft-dark: #a9824f;
+  --color-ink: #3a2a1f;
+  --color-ink-soft: #5e4a3b;
+  --color-berry: #b42e27; /* vermelho crayon: 5,9:1 sobre o papel */
+  --color-berry-dark: #8f201b;
+  --color-pine: #2b6343;
+  --color-pine-dark: #1d4a31;
+  --color-gold: #f2b83c;
+  --color-snow: #fffdf8;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    /* Grão de papel */
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  h1, h2, h3 { @apply font-hand font-normal leading-[1.05] tracking-[0.01em]; }
+  :focus-visible { outline: 3px solid var(--color-gold); outline-offset: 3px; border-radius: 6px; }
+}
+
+@layer components {
+  /* Botão principal com cara de recorte de papel */
+  .btn-cta {
+    @apply relative inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl bg-berry px-6
+      text-lg font-extrabold text-snow no-underline shadow-[0_4px_0_var(--color-berry-dark)]
+      transition-transform active:translate-y-[3px] active:shadow-[0_1px_0_var(--color-berry-dark)];
+  }
+  .btn-cta:hover { @apply bg-berry-dark; }
+
+  /* Folha de papel com fita adesiva */
+  .sheet {
+    @apply relative rounded-[18px] bg-snow p-5 shadow-[0_1px_0_#e7d9bf,0_10px_24px_-12px_rgba(58,42,31,.35)];
+  }
+  .tape::before {
+    content: '';
+    @apply absolute -top-3 left-1/2 h-6 w-24 -translate-x-1/2 -rotate-2 rounded-[3px] bg-gold/60;
+    mask: linear-gradient(90deg, transparent 0 2px, #000 2px calc(100% - 2px), transparent 0);
+  }
+
+  .section { @apply mx-auto w-full max-w-5xl px-4 py-12 md:py-16; }
+  .section-title { @apply text-center text-[2.4rem] text-ink md:text-5xl; }
+  .section-sub { @apply mx-auto mt-2 max-w-xl text-center text-ink-soft; }
+
+  /* Rabisco amarelo de giz embaixo do trecho destacado; repete em cada linha quebrada */
+  .highlight {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M2 9 C 40 3, 90 4, 130 6 S 185 9, 198 5 M8 12 C 60 7, 120 8, 192 9' fill='none' stroke='%23f2b83c' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") left bottom / 100% .32em no-repeat;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    padding-bottom: .06em;
+  }
+
+  .chip { @apply inline-flex items-center rounded-full bg-pine/10 px-3 py-1 text-sm font-bold text-pine-dark; }
+}
+
+/* Folha da prévia do dia: abre como bottom sheet no celular */
+dialog.day-sheet {
+  margin: auto auto 0;
+  width: 100%;
+  max-width: 28rem;
+  max-height: 92dvh;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+}
+dialog.day-sheet::backdrop { background: rgba(40, 26, 16, .55); }
+dialog.day-sheet[open] { animation: sheet-up .22s ease-out; }
+@media (min-width: 640px) {
+  dialog.day-sheet { margin: auto; }
+}
+@keyframes sheet-up { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+@keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+.twinkle { animation: twinkle 2.4s ease-in-out infinite; }
