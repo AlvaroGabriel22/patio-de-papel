@@ -34,6 +34,16 @@ final class Router
         return $this->add('GET', $pattern, $handler);
     }
 
+    public function put(string $pattern, callable $handler): self
+    {
+        return $this->add('PUT', $pattern, $handler);
+    }
+
+    public function delete(string $pattern, callable $handler): self
+    {
+        return $this->add('DELETE', $pattern, $handler);
+    }
+
     public function post(string $pattern, callable $handler): self
     {
         return $this->add('POST', $pattern, $handler);

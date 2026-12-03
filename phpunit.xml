@@ -10,6 +10,9 @@
             <directory>api/tests</directory>
         </testsuite>
     </testsuites>
+    <php>
+        <env name="TEST_DB_NAME" value="kit_natal_test"/>
+    </php>
     <source>
         <include><directory>api/src</directory></include>
     </source>

@@ -1,0 +1,6 @@
+# Código da aplicação: nunca servido pela web (só incluído pelo api/index.php)
+Require all denied
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^ - [R=404,L]
+</IfModule>

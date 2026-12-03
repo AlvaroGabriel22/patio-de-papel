@@ -1,5 +1,6 @@
-import type { BonusData, FaqData, GalleryData, GuaranteeData, HowData, SkillsData, TestimonialsData } from '../types'
+import type { BonusData, FaqData, GalleryData, GuaranteeData, HowData, ListData, ProofsData, SkillsData, TestimonialsData } from '../types'
 import { SkillIcon, Star } from './Art'
+import { srcSet } from '../lib/img'
 
 export function Skills({ data }: { data: SkillsData }) {
   if (!data.items?.length) return null
@@ -28,16 +29,16 @@ export function Skills({ data }: { data: SkillsData }) {
 export function HowItWorks({ data }: { data: HowData }) {
   if (!data.steps?.length) return null
   return (
-    <section className="section" aria-labelledby="how-title">
+    <section className="section py-10 md:py-12" aria-labelledby="how-title">
       <h2 id="how-title" className="section-title">{data.title}</h2>
-      <ol className="mt-8 grid gap-5 md:grid-cols-3">
+      <ol className="mx-auto mt-6 grid max-w-3xl grid-cols-3 gap-2.5 sm:gap-4">
         {data.steps.map((s, i) => (
-          <li key={s.title} className="sheet tape pt-7 text-center">
-            <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border-2 border-dashed border-pine font-hand text-3xl text-pine" aria-hidden="true">
+          <li key={s.title} className="sheet px-2 py-4 text-center sm:p-5">
+            <span className="mx-auto flex h-10 w-10 items-center justify-center rounded-full border-2 border-dashed border-pine font-hand text-2xl text-pine" aria-hidden="true">
               {i + 1}
             </span>
-            <h3 className="mt-3 text-[1.9rem] text-ink"><span className="sr-only">Passo {i + 1}: </span>{s.title}</h3>
-            <p className="mt-1 text-ink-soft">{s.text}</p>
+            <h3 className="mt-2 text-[1.6rem] leading-none text-ink sm:text-[1.9rem]"><span className="sr-only">{`Passo ${i + 1}:`}</span>{' '}{s.title}</h3>
+            <p className="mt-1 text-xs leading-snug text-ink-soft sm:text-sm">{s.text}</p>
           </li>
         ))}
       </ol>
@@ -51,10 +52,53 @@ export function Gallery({ data }: { data: GalleryData }) {
   return (
     <section className="section" aria-labelledby="gallery-title">
       <h2 id="gallery-title" className="section-title">{data.title}</h2>
-      <ul className="-mx-4 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 md:grid md:grid-cols-3 md:overflow-visible">
+      <p className="mt-1 text-center text-sm font-bold text-ink-soft md:hidden" aria-hidden="true">arraste →</p>
+      <ul className="-mx-4 mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-4 md:mt-8 md:grid md:grid-cols-5 md:gap-4 md:overflow-visible">
         {data.images.map((img, i) => (
-          <li key={img.src} className={`sheet w-[72%] shrink-0 snap-center p-2.5 md:w-auto ${i % 2 ? 'rotate-1' : '-rotate-1'}`}>
-            <img src={img.src} alt={img.alt} width={img.width ?? 600} height={img.height ?? 848} loading="lazy" className="h-auto w-full rounded-lg" />
+          <li key={img.src} className={`sheet w-[44%] shrink-0 snap-start p-1.5 sm:w-[30%] md:w-auto ${i % 2 ? 'rotate-1' : '-rotate-1'}`}>
+            <img src={img.src} srcSet={srcSet(img.src)} sizes="(min-width: 768px) 190px, 44vw" alt={img.alt} width={img.width ?? 600} height={img.height ?? 848} loading="lazy" decoding="async" className="h-auto w-full rounded-md" />
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+/** Lista curta em cartão: dores ("Você já passou por isso?") e "Para quem é". */
+export function ListSection({ data, variant }: { data: ListData; variant: 'pains' | 'audience' }) {
+  const items = (data.items ?? []).filter((t) => t?.trim())
+  if (!items.length) return null
+  const id = `${variant}-title`
+  return (
+    <section className="section py-10 md:py-12" aria-labelledby={id}>
+      <h2 id={id} className="section-title">{data.title}</h2>
+      <ul className="sheet mx-auto mt-6 max-w-2xl space-y-3">
+        {items.map((t) => (
+          <li key={t} className="flex items-start gap-3 text-[1.02rem] font-semibold leading-snug text-ink">
+            {variant === 'pains' ? (
+              <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-berry/10 font-hand text-lg leading-none text-berry" aria-hidden="true">?</span>
+            ) : (
+              <svg viewBox="0 0 20 20" className="mt-0.5 h-6 w-6 shrink-0 text-pine" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            )}
+            {t}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+/** Fotos reais de uso (sem depoimentos inventados). Sem fotos, a seção não aparece. */
+export function Proofs({ data }: { data: ProofsData }) {
+  if (!data.images?.length) return null
+  return (
+    <section className="section" aria-labelledby="proofs-title">
+      <h2 id="proofs-title" className="section-title">{data.title}</h2>
+      {data.caption && <p className="section-sub">{data.caption}</p>}
+      <ul className="-mx-4 mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-4 md:mx-auto md:mt-8 md:grid md:max-w-3xl md:grid-cols-3 md:gap-4 md:overflow-visible">
+        {data.images.map((img, i) => (
+          <li key={img.src} className={`sheet w-[62%] shrink-0 snap-start p-1.5 sm:w-[40%] md:w-auto ${i % 2 ? 'rotate-1' : '-rotate-1'}`}>
+            <img src={img.src} alt={img.alt} width={img.width ?? 480} height={img.height ?? 520} loading="lazy" decoding="async" className="h-auto w-full rounded-md" />
           </li>
         ))}
       </ul>

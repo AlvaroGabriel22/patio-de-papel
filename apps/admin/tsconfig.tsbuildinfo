@@ -1,1 +1,1 @@
-{"root":["./src/main.tsx","./vite.config.ts"],"version":"5.7.3"}
+{"root":["./src/api.ts","./src/format.ts","./src/main.tsx","./src/components/MediaPicker.tsx","./src/components/SchemaForm.tsx","./src/components/ui.tsx","./src/pages/AuditPage.tsx","./src/pages/ContentPage.tsx","./src/pages/Login.tsx","./src/pages/MediaPage.tsx","./src/pages/OfferPage.tsx","./src/pages/ReportPage.tsx","./src/pages/Reports.tsx","./src/pages/ResetPassword.tsx","./src/pages/WhatsAppPage.tsx","./vite.config.ts"],"version":"5.7.3"}

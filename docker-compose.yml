@@ -9,7 +9,9 @@ services:
       MYSQL_PASSWORD: kit_local_only
       MYSQL_ROOT_PASSWORD: kit_root_local_only
     ports: ["127.0.0.1:3307:3306"]
-    volumes: [kit_natal_db:/var/lib/mysql]
+    volumes:
+      - kit_natal_db:/var/lib/mysql
+      - ./docker/mysql-init.sql:/docker-entrypoint-initdb.d/10-test-db.sql:ro
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-ukit", "-pkit_local_only"]
       interval: 3s
@@ -17,7 +19,7 @@ services:
 
   api:
     build: { context: ., dockerfile: docker/php.Dockerfile }
-    command: php -S 0.0.0.0:8080 -t api/public api/public/index.php
+    command: php -d upload_max_filesize=20M -d post_max_size=22M -S 0.0.0.0:8080 -t api/public api/public/index.php
     working_dir: /app
     user: "${UID:-1000}:${GID:-1000}"
     environment:
@@ -26,8 +28,30 @@ services:
       COMPOSER_HOME: /tmp/composer
     volumes: [".:/app"]
     ports: ["127.0.0.1:8080:8080"]
+    # Permite a API chamar serviços da sua máquina (ex.: n8n local em http://host.docker.internal:5678)
+    extra_hosts: ["host.docker.internal:host-gateway"]
     depends_on:
       db: { condition: service_healthy }
+
+  # Caixa de e-mail falsa para desenvolvimento: tudo que a API envia aparece em http://localhost:8025
+  mailpit:
+    image: axllent/mailpit:v1.21
+    ports: ["127.0.0.1:8025:8025", "127.0.0.1:1025:1025"]
+
+  # Conector de WhatsApp (roda sob demanda, fora da Hostinger):
+  #   docker compose --profile whatsapp run --rm whatsapp
+  whatsapp:
+    profiles: ["whatsapp"]
+    build: ./connector
+    # Rede do host: alcança o Ollama local (que só escuta em 127.0.0.1) e a API em localhost:8080.
+    network_mode: host
+    env_file:
+      - path: connector/.env
+        required: false
+    environment:
+      SESSION_DIR: /data
+    volumes: ["./connector/data:/data"]
+    stop_grace_period: 30s
 
 volumes:
   kit_natal_db:

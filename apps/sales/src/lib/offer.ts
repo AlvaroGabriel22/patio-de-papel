@@ -3,9 +3,13 @@ import type { Block, Offer } from '../types'
 /** Mesma URL e modo do <link rel="preload"> do index.html, para o navegador reaproveitar a resposta. */
 const OFFER_URL = '/api/public/offer'
 
-export async function loadOffer(): Promise<{ offer: Offer; stale: boolean }> {
+export type OfferResult = { offer: Offer; stale: boolean } | { offer: null; closed: true }
+
+export async function loadOffer(): Promise<OfferResult> {
   try {
     const res = await fetch(OFFER_URL, { mode: 'cors', credentials: 'same-origin' })
+    // 404 = oferta desativada no painel. Não usar a cópia local, senão o botão de compra continuaria no ar.
+    if (res.status === 404) return { offer: null, closed: true }
     if (!res.ok) throw new Error(`HTTP ${res.status}`)
     return { offer: (await res.json()) as Offer, stale: false }
   } catch (err) {

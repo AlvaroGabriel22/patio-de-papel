@@ -1,0 +1,9 @@
+# fluxlabio.tech/api — tudo vai para index.php; rotas do painel não existem neste domínio
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Este .htaccess substitui o da raiz: repete o bloqueio de arquivos ocultos (.user.ini, .htaccess…)
+  RewriteRule (^|/)\. - [R=404,L]
+  RewriteRule ^admin(/|$) - [R=404,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^ index.php [L,QSA]
+</IfModule>

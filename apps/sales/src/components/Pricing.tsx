@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import type { PricingData } from '../types'
+import type { KitItem, PricingData } from '../types'
+import { srcSet } from '../lib/img'
 import { discountPercent, formatBRL, splitBRL } from '../lib/format'
 import { CtaLink } from './CtaLink'
 
@@ -8,9 +9,15 @@ function remaining(until: number, now: number) {
   return { d: Math.floor(s / 86400), h: Math.floor((s % 86400) / 3600), m: Math.floor((s % 3600) / 60), s: s % 60, done: s === 0 }
 }
 
-/** Contador real até countdown_until. Some quando a data passa ou não está definida (sem urgência falsa). */
-export function Countdown({ until, label }: { until: string | null; label?: string }) {
-  const target = until ? Date.parse(until) : NaN
+/** Só ISO 8601 com fuso (ex.: 2026-12-25T02:59:00Z ou 2026-12-24T23:59:00-03:00): o mesmo instante em qualquer navegador e fuso. */
+const ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d{2})$/
+export function parseDeadline(until: string | null | undefined): number {
+  return until && ISO.test(until) ? Date.parse(until) : NaN
+}
+
+/** Contador real até countdown_until. Some quando a data passa, não está definida ou é inválida (sem urgência falsa). */
+export function Countdown({ until, label, compact = false }: { until: string | null; label?: string; compact?: boolean }) {
+  const target = parseDeadline(until)
   const [now, setNow] = useState(() => Date.now())
   useEffect(() => {
     if (Number.isNaN(target)) return
@@ -23,6 +30,15 @@ export function Countdown({ until, label }: { until: string | null; label?: stri
   if (r.done) return null
   const parts: [number, string][] = [[r.d, 'dias'], [r.h, 'horas'], [r.m, 'min'], [r.s, 'seg']]
   const endsAt = new Date(target).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' })
+
+  if (compact) {
+    return (
+      <p className="text-sm font-extrabold text-ink" role="timer" aria-label={`${label ? label + '. ' : ''}A oferta termina em ${endsAt}`}>
+        {label && <span className="text-berry">{label}: </span>}
+        <span className="tabular-nums" aria-hidden="true">{r.d}d {String(r.h).padStart(2, '0')}h {String(r.m).padStart(2, '0')}m {String(r.s).padStart(2, '0')}s</span>
+      </p>
+    )
+  }
 
   return (
     <div className="text-center">
@@ -46,15 +62,31 @@ interface Props {
   countdownUntil: string | null
   href: string
   ctaRef: React.Ref<HTMLAnchorElement>
+  kits?: KitItem[]
 }
 
-export function Pricing({ data, price, compare, countdownUntil, href, ctaRef }: Props) {
+/** Capas pequenas em fila: o que vem na compra, em um olhar. */
+function CoverRow({ kits }: { kits: KitItem[] }) {
+  return (
+    <ul className="mx-auto mt-4 flex max-w-xs justify-center" aria-label={`${kits.length} kits inclusos`}>
+      {kits.map((k, i) => (
+        <li key={k.name} className="-mx-1.5 first:ml-0" style={{ zIndex: i, transform: `rotate(${(i - (kits.length - 1) / 2) * 4}deg)` }}>
+          <img src={k.image} srcSet={srcSet(k.image)} sizes="56px" alt={k.name} width={300} height={424} loading="lazy" decoding="async"
+            className="w-12 rounded-md border-2 border-snow shadow-md sm:w-14" />
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+export function Pricing({ data, price, compare, countdownUntil, href, ctaRef, kits = [] }: Props) {
   const { whole, fraction } = splitBRL(price)
   const off = discountPercent(price, compare)
   return (
     <section className="section" id="oferta" aria-labelledby="price-title">
       <div className="sheet tape mx-auto max-w-md border-[3px] border-berry pt-8 text-center">
         <h2 id="price-title" className="text-[2.6rem] text-berry">{data.title}</h2>
+        {kits.length > 0 && <CoverRow kits={kits} />}
 
         {data.includes && data.includes.length > 0 && (
           <ul className="mx-auto mt-4 max-w-xs space-y-1.5 text-left">

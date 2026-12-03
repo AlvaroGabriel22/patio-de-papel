@@ -14,7 +14,11 @@
     "test": "npm run test --workspaces --if-present",
     "api:up": "docker compose up -d",
     "api:migrate": "docker compose exec -T api php api/bin/migrate.php --seed",
-    "api:test": "docker compose exec -T api composer test"
+    "api:test": "docker compose exec -T api composer test",
+    "deploy:prepare": "bash scripts/deploy-prepare.sh",
+    "deploy": "bash scripts/deploy.sh",
+    "deploy:dry-run": "DRY_RUN=1 bash scripts/deploy.sh",
+    "golive:check": "bash scripts/golive-check.sh"
   },
   "engines": {
     "node": ">=20"

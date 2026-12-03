@@ -21,6 +21,7 @@ export interface Offer {
   blocks: Block[]
   days: Day[]
   updated_at: string | null
+  tracking?: { meta_pixel_id: string | null }
 }
 
 export interface HeroData {
@@ -31,7 +32,12 @@ export interface HeroData {
   cta: string
   image?: string | null
   trust?: string[]
+  tags?: string[]
 }
+export interface KitItem { image: string; name: string; tags?: string; pages?: number | null; badge?: string; value?: string }
+export interface KitsData extends SectionData { items: KitItem[] }
+export interface MomentsData extends SectionData { items: { image: string; label: string }[] }
+export interface BumpData { enabled: string; eyebrow?: string; title: string; price_text: string; tags?: string; image?: string | null; text?: string }
 export interface SectionData { title: string; sub?: string }
 export interface SkillsData extends SectionData { items: { icon: string; title: string; text: string }[] }
 export interface HowData extends SectionData { steps: { title: string; text: string }[] }
@@ -41,3 +47,5 @@ export interface TestimonialsData extends SectionData { items: { name: string; t
 export interface PricingData extends SectionData { includes?: string[]; cta: string; note?: string; countdown_label?: string }
 export interface GuaranteeData extends SectionData { text: string }
 export interface FaqData extends SectionData { items: { q: string; a: string }[] }
+export interface ListData extends SectionData { items: string[] }
+export interface ProofsData extends GalleryData { caption?: string }

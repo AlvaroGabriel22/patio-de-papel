@@ -32,6 +32,12 @@ final class PdoOfferRepository implements OfferRepository
         );
         $days->execute(['id' => $offer['id']]);
 
-        return ['offer' => $offer, 'blocks' => $blocks->fetchAll(), 'days' => $days->fetchAll()];
+        $blocks = $blocks->fetchAll();
+        // O popup promete um PDF: sem brinde configurado (aba WhatsApp), ele não vai para a página.
+        if (\KitNatal\Leads\LeadsController::giftFile($this->pdo) === null) {
+            $blocks = array_values(array_filter($blocks, static fn ($b) => $b['type'] !== 'popup'));
+        }
+
+        return ['offer' => $offer, 'blocks' => $blocks, 'days' => $days->fetchAll()];
     }
 }

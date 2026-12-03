@@ -9,3 +9,17 @@ storage/cache/*
 .phpunit.cache/
 .lighthouse/
 *.log
+*.tsbuildinfo
+connector/data/
+connector/.env
+__pycache__/
+.pytest_cache/
+
+# Arquivo local com chaves (nunca comitar)
+Token Webhook.txt
+*.secret.txt
+
+# Pasta de publicação e configuração de produção gerada localmente
+.deploy/
+.hostinger/
+storage/entregaveis/*

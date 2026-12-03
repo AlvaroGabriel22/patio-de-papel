@@ -49,7 +49,7 @@ export function Star({ className = '', fill = '#f2b83c' }: { className?: string;
  */
 export function KitMockup({ className = '' }: { className?: string }) {
   return (
-    <svg viewBox="0 0 320 240" className={className} role="img" aria-label="Ilustração do Kit Natal 20 Dias: folhas para imprimir e giz de cera">
+    <svg viewBox="0 0 320 240" className={className} role="img" aria-label="Ilustração do Kit de Natal: folhas para imprimir e giz de cera">
       <g filter="url(#crayon)">
         {/* folhas de trás */}
         <rect x="70" y="30" width="150" height="196" rx="6" fill="#efe1c6" stroke="#a9824f" strokeWidth="1.5" transform="rotate(-9 145 128)" />

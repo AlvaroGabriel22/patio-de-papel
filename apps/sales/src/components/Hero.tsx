@@ -1,7 +1,9 @@
 import type { HeroData } from '../types'
 import { discountPercent, formatBRL, splitBRL } from '../lib/format'
 import { Garland, KitMockup } from './Art'
+import { srcSet } from '../lib/img'
 import { CtaLink } from './CtaLink'
+import { Countdown } from './Pricing'
 
 interface Props {
   data: HeroData
@@ -9,6 +11,8 @@ interface Props {
   compare: number | null
   href: string
   ctaRef: React.Ref<HTMLAnchorElement>
+  countdownUntil?: string | null
+  countdownLabel?: string
 }
 
 /** Divide a headline para destacar o trecho "highlight" com rabisco amarelo. */
@@ -24,7 +28,7 @@ function Headline({ text, highlight }: { text: string; highlight?: string }) {
   )
 }
 
-export function Hero({ data, price, compare, href, ctaRef }: Props) {
+export function Hero({ data, price, compare, href, ctaRef, countdownUntil = null, countdownLabel }: Props) {
   const { whole, fraction } = splitBRL(price)
   const off = discountPercent(price, compare)
 
@@ -32,20 +36,28 @@ export function Hero({ data, price, compare, href, ctaRef }: Props) {
     <header className="relative overflow-hidden">
       <Garland className="h-7 w-full md:h-9" />
       <div className="mx-auto grid max-w-5xl items-center gap-x-10 px-4 pb-8 pt-1 md:grid-cols-[1.05fr_1fr] md:pb-14 md:pt-6">
-        <div className="relative order-1 mx-auto -mb-1 w-[62%] max-w-[230px] md:order-2 md:w-full md:max-w-[420px]">
+        <div className={`relative order-1 mx-auto -mb-1 md:order-2 md:w-full ${data.image ? 'w-[80%] max-w-[330px] md:max-w-[480px]' : 'w-[62%] max-w-[230px] md:max-w-[420px]'}`}>
           {data.image ? (
-            <img src={data.image} alt="Kit Natal 20 Dias" width={640} height={480} fetchPriority="high" className="h-auto w-full" />
+            <img src={data.image} srcSet={srcSet(data.image)} sizes="(min-width: 768px) 480px, 80vw" alt="Capas dos kits de Natal"
+              width={480} height={363} fetchPriority="high" decoding="async" className="h-auto w-full" />
           ) : (
             <KitMockup className="h-auto w-full" />
           )}
         </div>
 
         <div className="order-2 text-center md:order-1 md:text-left">
-          {data.eyebrow && <p className="chip mb-2">{data.eyebrow}</p>}
+          {data.eyebrow && <p className="chip relative z-10 mb-2 mt-2 md:mt-0">{data.eyebrow}</p>}
           <h1 className="text-[2.55rem] text-ink sm:text-5xl md:text-6xl">
             <Headline text={data.headline} highlight={data.highlight} />
           </h1>
           {data.sub && <p className="mx-auto mt-2.5 max-w-md text-[1.02rem] leading-snug text-ink-soft md:mx-0 md:text-lg">{data.sub}</p>}
+          {!!data.tags?.length && (
+            <ul className="mx-auto mt-3 flex max-w-md flex-wrap justify-center gap-1.5 md:mx-0 md:justify-start" aria-label="O que as crianças fazem">
+              {data.tags.map((t, i) => (
+                <li key={t} className={`rounded-full border-2 px-2.5 py-0.5 text-sm font-extrabold ${['border-berry/30 text-berry', 'border-pine/30 text-pine-dark', 'border-kraft-dark/40 text-ink'][i % 3]}`}>{t}</li>
+              ))}
+            </ul>
+          )}
 
           <div className="mt-3.5 flex items-end justify-center gap-3 md:justify-start" aria-label={`Preço: ${formatBRL(price)}${compare ? `, de ${formatBRL(compare)}` : ''}`}>
             {compare && (
@@ -64,6 +76,7 @@ export function Hero({ data, price, compare, href, ctaRef }: Props) {
 
           <div className="mx-auto mt-3 max-w-md md:mx-0">
             <CtaLink href={href} ref={ctaRef} location="hero">{data.cta}</CtaLink>
+            <div className="mt-2 text-center md:text-left"><Countdown until={countdownUntil} label={countdownLabel} compact /></div>
           </div>
 
           {data.trust && data.trust.length > 0 && (

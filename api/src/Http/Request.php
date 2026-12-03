@@ -16,6 +16,12 @@ final class Request
         public readonly array $headers = [],
         public readonly string $body = '',
         public readonly string $ip = '',
+        /** @var array<string,string> */
+        public readonly array $cookies = [],
+        /** @var array<string,mixed> $_FILES */
+        public readonly array $files = [],
+        /** @var array<string,string> campos de formulário (multipart) */
+        public readonly array $post = [],
     ) {
     }
 
@@ -39,6 +45,9 @@ final class Request
             $headers,
             (string) file_get_contents('php://input'),
             (string) ($_SERVER['REMOTE_ADDR'] ?? ''),
+            array_map('strval', $_COOKIE),
+            $_FILES,
+            array_map(static fn ($v) => is_string($v) ? $v : '', $_POST),
         );
     }
 
@@ -50,6 +59,16 @@ final class Request
         }
         $data = json_decode($this->body, true);
         return is_array($data) ? $data : null;
+    }
+
+    public function cookie(string $name): ?string
+    {
+        return $this->cookies[$name] ?? null;
+    }
+
+    public function isJson(): bool
+    {
+        return str_starts_with(strtolower((string) $this->header('content-type')), 'application/json');
     }
 
     public function header(string $name): ?string

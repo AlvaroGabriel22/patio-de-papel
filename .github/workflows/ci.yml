@@ -30,7 +30,7 @@ jobs:
       mysql:
         image: mysql:8.0
         env:
-          MYSQL_DATABASE: kit_natal
+          MYSQL_DATABASE: kit_natal_test
           MYSQL_USER: kit
           MYSQL_PASSWORD: kit_ci
           MYSQL_ROOT_PASSWORD: root_ci
@@ -41,15 +41,21 @@ jobs:
     env:
       DB_HOST: 127.0.0.1
       DB_PORT: "3306"
-      DB_NAME: kit_natal
+      DB_NAME: kit_natal_test
       DB_USER: kit
       DB_PASS: kit_ci
+      # Testes de integração (AdminFlowTest) — só rodam em banco terminado em _test
+      TEST_DB_HOST: 127.0.0.1
+      TEST_DB_PORT: "3306"
+      TEST_DB_NAME: kit_natal_test
+      TEST_DB_USER: kit
+      TEST_DB_PASS: kit_ci
     steps:
       - uses: actions/checkout@v4
       - uses: shivammathur/setup-php@v2
         with:
           php-version: "8.3"
-          extensions: pdo_mysql
+          extensions: pdo_mysql, sodium
           tools: composer:v2
       - run: composer install --no-interaction --no-progress
       - run: composer lint
@@ -60,3 +66,17 @@ jobs:
           php -S 127.0.0.1:8080 -t api/public api/public/index.php > /tmp/php.log 2>&1 &
           sleep 1
           curl -fsS http://127.0.0.1:8080/api/public/offer | php -r '$o = json_decode(stream_get_contents(STDIN), true); exit(count($o["days"]) === 20 ? 0 : 1);'
+
+  connector:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: connector
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # Os testes usam um WhatsApp falso; a neonize só é necessária para rodar de verdade.
+      - run: pip install requests==2.32.3 python-dotenv==1.0.1 -r requirements-dev.txt
+      - run: python -m pytest

@@ -1,70 +1,201 @@
 {
     "slug": "kit-natal-20-dias",
-    "title": "Kit Natal 20 Dias",
-    "price_cents": 1990,
+    "title": "Kit de Natal",
+    "price_cents": 1799,
     "compare_cents": 4700,
-    "checkout_url": "https://pay.kiwify.com.br/SEU-LINK-AQUI",
-    "countdown_until": "2026-12-25T02:59:59Z",
+    "checkout_url": "https://pay.kiwify.com.br/InPO2HT",
+    "countdown_until": "2026-12-25T02:59:00Z",
     "blocks": [
         {
             "type": "hero",
             "data": {
-                "cta": "Quero o kit de Natal",
-                "sub": "Imprima, entregue o giz de cera e veja seu filho contar, pintar, recortar e criar at\u00e9 a noite de Natal. Longe das telas.",
-                "image": null,
-                "trust": [
-                    "PDF para imprimir em casa",
-                    "Acesso imediato no e-mail",
-                    "Pagamento seguro pela Kiwify"
+                "cta": "Quero o Natal completo",
+                "sub": "4 kits + 3 b\u00f4nus, 142 p\u00e1ginas de pintar, recortar e jogar. Usado de verdade em sala de aula.",
+                "tags": [
+                    "pintar",
+                    "recortar",
+                    "jogar",
+                    "criar",
+                    "brincar juntos"
                 ],
-                "eyebrow": "Para crian\u00e7as de 3 a 6 anos",
-                "headline": "20 dias de Natal com uma atividade nova por dia",
-                "highlight": "uma atividade nova por dia"
+                "image": "/img/hero-kits-480.webp",
+                "trust": [
+                    "Acesso na hora: \u00e1rea de membros + PDFs no e-mail",
+                    "Imprima quantas vezes quiser",
+                    "Pix ou cart\u00e3o"
+                ],
+                "eyebrow": "Natal 2026 \u00b7 3 a 6 anos",
+                "headline": "O Natal inteiro para imprimir",
+                "highlight": "para imprimir"
             }
         },
         {
-            "type": "calendar",
+            "type": "pains",
             "data": {
-                "sub": "Toque em um dia para ver a atividade e o que a crian\u00e7a aprende com ela.",
-                "title": "Abra as portinhas do calend\u00e1rio"
+                "items": [
+                    "Seu filho pede o celular porque n\u00e3o tem o que fazer",
+                    "As ideias da internet pedem material que voc\u00ea n\u00e3o tem",
+                    "No fim de ano, falta tempo para inventar brincadeira"
+                ],
+                "title": "Voc\u00ea j\u00e1 passou por isso?"
             }
         },
         {
-            "type": "skills",
+            "type": "kits",
+            "data": {
+                "sub": "7 materiais, 142 p\u00e1ginas",
+                "items": [
+                    {
+                        "name": "Brincadeiras de Natal",
+                        "tags": "pintar \u00b7 labirintos \u00b7 letras \u00b7 n\u00fameros",
+                        "badge": "",
+                        "image": "/img/capa-brincadeiras-de-natal-300.webp",
+                        "pages": 16
+                    },
+                    {
+                        "name": "Brincar Juntos no Natal",
+                        "tags": "cartas \u00b7 dados \u00b7 jogos em fam\u00edlia",
+                        "badge": "",
+                        "image": "/img/capa-brincar-juntos-no-natal-300.webp",
+                        "pages": 21
+                    },
+                    {
+                        "name": "Festa de Jogos de Natal",
+                        "tags": "festa em casa \u00b7 20 atividades",
+                        "badge": "",
+                        "image": "/img/capa-festa-de-jogos-de-natal-300.webp",
+                        "pages": 20
+                    },
+                    {
+                        "name": "O Natal de Jesus",
+                        "tags": "pintar \u00b7 recortar \u00b7 aprender",
+                        "badge": "",
+                        "image": "/img/capa-o-natal-de-jesus-300.webp",
+                        "pages": 30
+                    },
+                    {
+                        "name": "Aventura no Fundo do Mar",
+                        "tags": "50 brincadeiras \u00b7 para as f\u00e9rias",
+                        "badge": "bonus",
+                        "image": "/img/capa-aventura-no-fundo-do-mar-300.webp",
+                        "pages": 50,
+                        "value": "R$ 19,90"
+                    },
+                    {
+                        "name": "Jornada at\u00e9 o Natal",
+                        "tags": "contagem regressiva",
+                        "badge": "bonus",
+                        "image": "/img/capa-calendario-jornada-ate-o-natal-300.webp",
+                        "pages": 2,
+                        "value": "R$ 9,90"
+                    },
+                    {
+                        "name": "Cartinha para o Papai Noel",
+                        "tags": "desenhar \u00b7 sonhar \u00b7 pedir",
+                        "badge": "bonus",
+                        "image": "/img/capa-cartinha-para-o-papai-noel-300.webp",
+                        "pages": 3,
+                        "value": "R$ 9,90"
+                    }
+                ],
+                "title": "4 kits de Natal + 3 b\u00f4nus"
+            }
+        },
+        {
+            "type": "moments",
             "data": {
                 "items": [
                     {
-                        "icon": "hand",
-                        "text": "Pintar, tra\u00e7ar, recortar e colar preparam a m\u00e3o para a escrita.",
-                        "title": "Coordena\u00e7\u00e3o motora fina"
+                        "image": "/img/momento-familia-na-mesa-360.webp",
+                        "label": "Fam\u00edlia na mesa"
                     },
                     {
-                        "icon": "numbers",
-                        "text": "Contar presentes, enfeites e estrelas de 1 a 10.",
-                        "title": "N\u00fameros e contagem"
+                        "image": "/img/momento-magia-do-natal-360.webp",
+                        "label": "Magia do Natal"
                     },
                     {
-                        "icon": "letters",
-                        "text": "Tra\u00e7ados guiados e as primeiras letras do Natal.",
-                        "title": "Letras e pr\u00e9-escrita"
+                        "image": "/img/momento-festa-em-casa-360.webp",
+                        "label": "Festa em casa"
                     },
                     {
-                        "icon": "puzzle",
-                        "text": "Labirintos, sombras, diferen\u00e7as e sequ\u00eancias.",
-                        "title": "Racioc\u00ednio e aten\u00e7\u00e3o"
-                    },
-                    {
-                        "icon": "heart",
-                        "text": "Nomear sentimentos e fazer cart\u00f5es para quem ama.",
-                        "title": "Emo\u00e7\u00f5es e afeto"
-                    },
-                    {
-                        "icon": "palette",
-                        "text": "Desenho livre, cores e imagina\u00e7\u00e3o sem certo ou errado.",
-                        "title": "Criatividade"
+                        "image": "/img/momento-fe-e-tradicao-360.webp",
+                        "label": "F\u00e9 e tradi\u00e7\u00e3o"
                     }
                 ],
-                "title": "O que seu filho desenvolve brincando"
+                "title": "Momentos que ficam"
+            }
+        },
+        {
+            "type": "audience",
+            "data": {
+                "items": [
+                    "M\u00e3es, pais e av\u00f3s que querem um Natal com menos tela",
+                    "Professoras de educa\u00e7\u00e3o infantil",
+                    "Catequistas e ministros infantis"
+                ],
+                "title": "Para quem \u00e9"
+            }
+        },
+        {
+            "type": "gallery",
+            "data": {
+                "title": "Espie por dentro",
+                "images": [
+                    {
+                        "alt": "Advento da gentileza: cartas coloridas com pequenas boas a\u00e7\u00f5es",
+                        "src": "/img/miolo-01-280.webp",
+                        "width": 280,
+                        "height": 395
+                    },
+                    {
+                        "alt": "Tra\u00e7ado da palavra NOEL",
+                        "src": "/img/miolo-02-280.webp",
+                        "width": 280,
+                        "height": 395
+                    },
+                    {
+                        "alt": "Pe\u00f5es e cartas para o jogo de Natal",
+                        "src": "/img/miolo-03-280.webp",
+                        "width": 280,
+                        "height": 395
+                    },
+                    {
+                        "alt": "M\u00edmica de Natal: cartas com desenhos",
+                        "src": "/img/miolo-04-280.webp",
+                        "width": 280,
+                        "height": 395
+                    },
+                    {
+                        "alt": "Os tr\u00eas reis magos para colorir",
+                        "src": "/img/miolo-05-280.webp",
+                        "width": 280,
+                        "height": 395
+                    },
+                    {
+                        "alt": "Sequ\u00eancia de enfeites para completar",
+                        "src": "/img/miolo-06-280.webp",
+                        "width": 280,
+                        "height": 395
+                    },
+                    {
+                        "alt": "Animais do fundo do mar: grande e pequeno",
+                        "src": "/img/miolo-07-280.webp",
+                        "width": 280,
+                        "height": 395
+                    },
+                    {
+                        "alt": "Ligue cada personagem do pres\u00e9pio \u00e0 sombra",
+                        "src": "/img/miolo-08-280.webp",
+                        "width": 280,
+                        "height": 395
+                    },
+                    {
+                        "alt": "Dado das estrelas para recortar e montar",
+                        "src": "/img/miolo-09-280.webp",
+                        "width": 280,
+                        "height": 395
+                    }
+                ]
             }
         },
         {
@@ -72,70 +203,66 @@
             "data": {
                 "steps": [
                     {
-                        "text": "O PDF chega no seu e-mail logo depois do pagamento.",
-                        "title": "Compre e receba"
+                        "text": "Acesso na hora: \u00e1rea de membros + PDFs no e-mail",
+                        "title": "Compre"
                     },
                     {
-                        "text": "Uma folha por dia, em qualquer impressora, colorida ou preto e branco.",
-                        "title": "Imprima o dia"
+                        "text": "Em casa, quantas vezes quiser",
+                        "title": "Imprima"
                     },
                     {
-                        "text": "Uns 15 minutos de mesa por dia e um momento s\u00f3 de voc\u00eas.",
-                        "title": "Brinque junto"
+                        "text": "Todo mundo junto",
+                        "title": "Brinque"
                     }
                 ],
-                "title": "Como funciona"
+                "title": "Simples assim"
             }
         },
         {
-            "type": "gallery",
+            "type": "bump",
             "data": {
-                "title": "Veja algumas p\u00e1ginas",
-                "images": []
+                "tags": "m\u00e1scaras \u00b7 placas \u00b7 bonecos \u00b7 20 atividades",
+                "text": "Marque a caixinha na hora de pagar.",
+                "image": "/img/capa-oficina-de-natal-300.webp",
+                "title": "Oficina de Natal",
+                "enabled": "sim",
+                "eyebrow": "S\u00f3 no checkout",
+                "price_text": "+ R$ 5,00"
             }
         },
         {
-            "type": "bonus",
+            "type": "proofs",
             "data": {
-                "items": [
+                "title": "Em sala de aula de verdade",
+                "images": [
                     {
-                        "text": "Modelo para a crian\u00e7a desenhar ou ditar o pedido.",
-                        "title": "Cartinha para o Papai Noel"
-                    },
-                    {
-                        "text": "Para marcar cada dia conclu\u00eddo com um adesivo ou desenho.",
-                        "title": "Calend\u00e1rio para pendurar"
+                        "alt": "Crian\u00e7a faz uma folha de tra\u00e7ado pontilhado com l\u00e1pis, acompanhada pela professora",
+                        "src": "/img/provas/prova-1-480.webp",
+                        "width": 480,
+                        "height": 520
                     }
                 ],
-                "title": "B\u00f4nus de Natal"
-            }
-        },
-        {
-            "type": "testimonials",
-            "data": {
-                "items": [],
-                "title": "Quem j\u00e1 usou"
+                "caption": "Atividades dos nossos kits aplicadas por uma professora de educa\u00e7\u00e3o infantil."
             }
         },
         {
             "type": "pricing",
             "data": {
-                "cta": "Garantir meu kit agora",
-                "note": "Pagamento \u00fanico. Sem mensalidade.",
-                "title": "Oferta de Natal",
+                "cta": "Quero o Natal completo",
+                "note": "Pagamento \u00fanico \u00b7 Pix ou cart\u00e3o",
+                "title": "Tudo isso por",
                 "includes": [
-                    "20 atividades de Natal em PDF",
-                    "Uma atividade por dia, do dia 1 ao 20",
-                    "B\u00f4nus de Natal",
-                    "Imprima quantas vezes quiser em casa"
+                    "4 kits de Natal + 3 b\u00f4nus (7 materiais, 142 p\u00e1ginas)",
+                    "Imprima quantas vezes quiser",
+                    "Acesso na hora: voc\u00ea recebe no e-mail o link da \u00e1rea de membros e os links para baixar os PDFs."
                 ],
-                "countdown_label": "A oferta de Natal termina em"
+                "countdown_label": "S\u00f3 at\u00e9 o Natal"
             }
         },
         {
             "type": "guarantee",
             "data": {
-                "text": "Se o kit n\u00e3o for o que voc\u00ea esperava, pe\u00e7a o reembolso em at\u00e9 7 dias pela Kiwify e voc\u00ea recebe 100% do valor de volta. Sem perguntas.",
+                "text": "N\u00e3o gostou? Devolvemos 100% pela Kiwify. Sem perguntas.",
                 "title": "Garantia de 7 dias"
             }
         },
@@ -144,31 +271,31 @@
             "data": {
                 "items": [
                     {
-                        "a": "N\u00e3o. O kit \u00e9 um arquivo PDF que voc\u00ea recebe por e-mail e imprime em casa ou em uma gr\u00e1fica.",
-                        "q": "Recebo um produto f\u00edsico?"
+                        "a": "N\u00e3o. S\u00e3o PDFs para imprimir. Logo ap\u00f3s o pagamento voc\u00ea recebe no e-mail o acesso \u00e0 \u00e1rea de membros e os links para baixar todos os kits.",
+                        "q": "\u00c9 produto f\u00edsico?"
                     },
                     {
-                        "a": "Para crian\u00e7as de 3 a 6 anos. As atividades t\u00eam n\u00edveis simples e podem ser feitas com ajuda de um adulto.",
-                        "q": "Para qual idade \u00e9?"
+                        "a": "3 a 6 anos. Os menores brincam com ajuda de um adulto.",
+                        "q": "Para qual idade?"
                     },
                     {
-                        "a": "N\u00e3o. As atividades foram feitas para ficar bonitas tamb\u00e9m em preto e branco, e a crian\u00e7a pinta.",
+                        "a": "N\u00e3o. Em preto e branco fica \u00f3timo: a crian\u00e7a pinta.",
                         "q": "Preciso de impressora colorida?"
                     },
                     {
-                        "a": "Papel A4, giz de cera ou l\u00e1pis de cor, tesoura sem ponta e cola. Nada al\u00e9m do que costuma ter em casa.",
-                        "q": "Que materiais preciso?"
+                        "a": "Sim, quantas vezes quiser, para usar em casa.",
+                        "q": "Posso imprimir mais de uma vez?"
                     },
                     {
-                        "a": "Logo ap\u00f3s a confirma\u00e7\u00e3o do pagamento, a Kiwify envia o link de download para o seu e-mail. No Pix, a confirma\u00e7\u00e3o costuma ser imediata.",
-                        "q": "Como recebo o acesso?"
+                        "a": "\u00c9 opcional: aparece no checkout por + R$ 5,00 (ou 2x de R$ 2,63). Sem ela, voc\u00ea recebe os 7 kits normalmente.",
+                        "q": "E a Oficina de Natal?"
                     },
                     {
-                        "a": "Voc\u00ea tem 7 dias de garantia. \u00c9 s\u00f3 pedir o reembolso pela Kiwify.",
+                        "a": "7 dias de garantia. Pede o reembolso pela Kiwify e pronto.",
                         "q": "E se eu n\u00e3o gostar?"
                     }
                 ],
-                "title": "Perguntas frequentes"
+                "title": "D\u00favidas r\u00e1pidas"
             }
         }
     ],
@@ -314,5 +441,8 @@
             "image": null
         }
     ],
-    "updated_at": "2026-11-27T22:58:14Z"
+    "updated_at": "2026-12-03T02:26:03Z",
+    "tracking": {
+        "meta_pixel_id": null
+    }
 }

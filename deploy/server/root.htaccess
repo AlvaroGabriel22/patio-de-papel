@@ -1,0 +1,40 @@
+# fluxlabio.tech — página de vendas + API (gerado por scripts/deploy-prepare.sh)
+Options -Indexes
+DirectoryIndex index.html
+ServerSignature Off
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # HTTPS obrigatório e domínio sem www (o subdomínio admin tem o próprio .htaccess)
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+  # Arquivos ocultos (.env, .git, .htaccess…) nunca são servidos; .well-known fica livre para o SSL
+  RewriteRule (^|/)\.(?!well-known(/|$)) - [R=404,L]
+  # Código PHP, migrations e scripts: nunca pela web
+  RewriteRule ^_app(/|$) - [R=404,L]
+  # O painel só abre no subdomínio admin.
+  RewriteCond %{HTTP_HOST} !^admin\. [NC]
+  RewriteRule ^admin(/|$) - [R=404,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+  # Meta Pixel liberado (só carrega depois do aceite de cookies). Checkout da Kiwify é link, não precisa de exceção.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://connect.facebook.net; connect-src 'self' https://www.facebook.com https://connect.facebook.net; img-src 'self' data: https://www.facebook.com; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml text/plain
+</IfModule>

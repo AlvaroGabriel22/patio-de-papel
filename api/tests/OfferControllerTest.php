@@ -44,7 +44,7 @@ final class OfferControllerTest extends TestCase
     /** @return array<string,mixed> */
     private function get(OfferRepository $repo, string $path = '/api/public/offer', array $query = []): array
     {
-        $res = App::router(fn () => $repo)->dispatch(new Request('GET', $path, $query));
+        $res = App::router(fn () => throw new \LogicException('sem banco'), [], null, fn () => $repo)->dispatch(new Request('GET', $path, $query));
         return ['status' => $res->status, 'headers' => $res->headers, 'json' => json_decode($res->body, true)];
     }
 

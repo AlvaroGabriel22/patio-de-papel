@@ -11,7 +11,8 @@ final class OfferController
     public const DEFAULT_SLUG = 'kit-natal-20-dias';
     public const CACHE_SECONDS = 60;
 
-    public function __construct(private readonly OfferRepository $repo)
+    /** @param array<string,mixed> $extra dados públicos somados à resposta (ex.: ID do Pixel) */
+    public function __construct(private readonly OfferRepository $repo, private readonly array $extra = [])
     {
     }
 
@@ -26,7 +27,7 @@ final class OfferController
             return Response::error(404, 'offer_not_found', 'Oferta não encontrada.');
         }
         // Cache de 60 s: mudanças no painel aparecem no site em até 1 minuto.
-        return Response::json(OfferPresenter::toPublic($row), 200, [
+        return Response::json(OfferPresenter::toPublic($row) + $this->extra, 200, [
             'Cache-Control' => 'public, max-age=' . self::CACHE_SECONDS,
         ]);
     }
